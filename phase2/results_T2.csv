@@ -1,0 +1,11 @@
+m,solver,status,seconds,proof_bytes,drat_verdict,cap_s,cnf,proof
+39,cadical195-proof,UNSAT,14449.1,136678410,no-verdict,21600,.\phase2\t2work\nf_m39.cnf,.\phase2\t2work\nf_m39.drat.bin
+40,cadical195-proof,UNSAT,14448.7,237063599,no-verdict,21600,.\phase2\t2work\nf_m40.cnf,.\phase2\t2work\nf_m40.drat.bin
+43,cadical195,TIMEOUT,14908.1,,-,14400,,
+43,glucose42,TIMEOUT,14908.1,,-,14400,,
+44,cadical195,TIMEOUT,14907.6,,-,14400,,
+44,glucose42,TIMEOUT,14907.0,,-,14400,,
+45,cadical195,TIMEOUT,14905.6,,-,14400,,
+45,glucose42,TIMEOUT,14903.4,,-,14400,,
+41,cadical195-proof,TIMEOUT,28510.3,,-,21600,.\phase2\t2work\nf_m41.cnf,.\phase2\t2work\nf_m41.drat.bin
+42,cadical195-proof,TIMEOUT,27774.7,,-,21600,.\phase2\t2work\nf_m42.cnf,.\phase2\t2work\nf_m42.drat.bin

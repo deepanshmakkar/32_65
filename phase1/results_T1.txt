@@ -1,0 +1,60 @@
+T1 -- reproduce Alm et al., arXiv:1911.00620v3, for relation algebra 32_65 (= A_2)
+python 3.13.14, numpy 2.5.5, python-sat 1.9.dev26
+all times are wall clock on one machine, one process
+
+==============================================================================
+STEP 1 - the published 1024-point representation ((Z/2Z)^10, paper Section 2)
+==============================================================================
+  light-blue set from repo/32_65-VICTORY.txt: 88 elements, identical to the paper's printed list: True
+  partition of G-{0}: |R|=847 |B|=88 |C|=88
+  check.py on the Cayley colouring of 1024 points: ok=True (11.2s)
+  group encoding: order=1024 orbits=1023 colour vars=3069 aux vars=9409554 clauses=19365390
+  every clause evaluated under the plugged-in assignment: ok=True (19365390 clauses, 9209 families, 76.2s)
+  RESULT step1: PASS
+
+==============================================================================
+STEP 2 - check.py must reject 3 deliberately broken versions
+==============================================================================
+  (a) point matrix, forced forbidden (all-blue) triangle: rejected=True  all-blue triangle (0,191,127)
+      edges (0,127) and (0,191) blue, (127,191) was red and is recoloured b
+  (b) group partition, one element moved B -> R: rejected=True  needs: edge (0,127) colour r lacks witness (b,b)
+  (c) group partition, one element moved C -> B: rejected=True  needs: edge (0,977) colour r lacks witness (c,c)
+  controls: the untouched partition is still accepted: True
+  RESULT step2: PASS
+
+==============================================================================
+STEP 3 - point encoding, m = 17..25 (paper Lemmas 19, 21, 22: all UNSAT)
+==============================================================================
+  variants: 'plain' = encoding + its own symmetry breaking (SB1 edge(0,1) red, SB2 neighbourhood of 0 sorted by colour);
+            'repo'  = encoding + the repository's frozen Figure 3/5 configuration (repo/'SAT solver 32_65.ipynb'), which is incompatible with SB2 and is therefore used alone.
+  timeout: 1200 s per (m, variant); solver CaDiCaL 1.9.5 (python-sat 1.9.dev26 Cadical195)
+  m   var    status   seconds    vars  clauses model check
+  17  plain  UNSAT        1.5   18768    40571 
+  17  repo   UNSAT        0.1   18768    40577 
+  18  plain  UNSAT        2.6   22491    48445 
+  18  repo   UNSAT        0.1   22491    48448 
+  19  plain  UNSAT        7.2   26676    57277 
+  19  repo   UNSAT        0.1   26676    57277 
+  20  plain  UNSAT       20.5   31350    67122 
+  20  repo   UNSAT        0.6   31350    67119 
+  21  plain  UNSAT       59.1   36540    78035 
+  21  repo   UNSAT        1.9   36540    78029 
+  22  plain  UNSAT      682.3   42273    90071 
+  22  repo   UNSAT       16.7   42273    90062 
+  23  plain  UNSAT      900.1   48576   103285 
+  23  repo   UNSAT      166.4   48576   103273 
+  24  plain  TIMEOUT   1200.3                  
+  24  repo   TIMEOUT   1200.4                  
+  25  plain  TIMEOUT   1200.7                  
+  25  repo   TIMEOUT   1200.5                  
+
+==============================================================================
+SUMMARY
+==============================================================================
+  step 1 (1024 representation accepted by checker and encoding): PASS
+  step 2 (3 broken versions rejected): PASS
+  step 3: UNSAT for m = [17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23]
+           TIMEOUT for (m,variant) = [(24, 'plain'), (24, 'repo'), (25, 'plain'), (25, 'repo')]
+           SAT models (verified by check.py) = []
+  comparison with the paper (17..25 all UNSAT): differs -- see rows above
+  total wall clock: 6811 s

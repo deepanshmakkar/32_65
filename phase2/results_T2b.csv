@@ -1,0 +1,5 @@
+m,solver,status,seconds,proof_bytes,drat_verdict,cap_s,cnf,proof
+35,cadical195-proof,UNSAT,50.1,35755843,VERIFIED,21600,.\phase2\t2work\nf_m35.cnf,.\phase2\t2work\nf_m35.drat.bin
+36,cadical195-proof,UNSAT,105.2,54423967,VERIFIED,21600,.\phase2\t2work\nf_m36.cnf,.\phase2\t2work\nf_m36.drat.bin
+37,cadical195-proof,UNSAT,130.2,65124506,VERIFIED,21600,.\phase2\t2work\nf_m37.cnf,.\phase2\t2work\nf_m37.drat.bin
+38,cadical195-proof,UNSAT,235.1,66169841,VERIFIED,21600,.\phase2\t2work\nf_m38.cnf,.\phase2\t2work\nf_m38.drat.bin

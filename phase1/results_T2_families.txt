@@ -1,0 +1,35 @@
+T2 clause families and why each one is allowed
+classes: def = restatement of the definition, cons = consequence of the definition (nothing lost),
+         WLOG = normal form (one representative per relabelling), CHOICE = frozen from paper/repo, WLOG not proved here
+
+exactly-one-colour-per-edge    def        m points, exactly one of r/b/c per edge (paper Sigma0)
+no-all-blue-triangle           def        paper Sigma3: every triangle has a red edge
+needs-witness-definitions      def        Tseitin u <-> (ik has colour y and kj has colour z)
+needs-satisfied                def        Sigma2+Sigma4+Sigma5+Sigma6: every edge meets all of its needs (9 for r, the 5 cycles through r for b and c)
+frozen-units                   WLOG/CHOICE units of the frozen normal form of that variant, see the file header
+rowlex                         WLOG       the non-frozen vertices are sorted lexicographically by their colour row to the frozen vertices (in index order): permuting non-frozen vertices is a symmetry that keeps every frozen literal, so one sorted representative of every solution always exists
+
+variants:
+  repo   |R|=37 |B|=6 |C|=6 frozen vertices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  union  |R|=41 |B|=6 |C|=6 frozen vertices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  wlog   |R|=27 |B|=6 |C|=6 frozen vertices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+rowlex free vertex sets:
+  m=23 repo   free=[14, 15, 16, 17, 18, 19, 20, 21, 22]
+  m=23 union  free=[14, 15, 16, 17, 18, 19, 20, 21, 22]
+  m=23 wlog   free=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  m=24 repo   free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  m=24 union  free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  m=24 wlog   free=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  m=25 repo   free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  m=25 union  free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  m=25 wlog   free=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  m=26 repo   free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  m=26 union  free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  m=26 wlog   free=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  m=27 repo   free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  m=27 union  free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  m=27 wlog   free=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  m=28 repo   free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  m=28 union  free=[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  m=28 wlog   free=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]

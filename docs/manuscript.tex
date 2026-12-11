@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{claim}{Claim}
+
+\title{A computer-assisted lower bound for the smallest representation of relation algebra $32_{65}$}
+\author{Deepansh Makkar}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the colouring formulation of the source paper and a normal form proved by hand, a SAT computation shows that no square representation of the relation algebra $32_{65}$ exists on $m$ points for $26 \le m \le 40$, so the smallest representation has at least $41$ points; the published lower bound was $26$. The upper bound of $1024$ points is the published $(\mathbb{Z}/2\mathbb{Z})^{10}$ construction, which we rebuilt and re-checked but did not improve.
+
+The result is a finite computation. We encode the existence of a representation as a SAT problem under a 39-edge normal form, taken from \cite{almetal2022} and re-derived by hand in Lemma~\ref{lem:normal}, whose forcing step is also checked by machine, and solve it with CaDiCaL and Glucose. Two separately implemented encodings and checkers agree on every size where both finished, and DRAT proofs replayed with \texttt{drat-trim} exist for every size from $11$ to $40$ (on one or both encodings). For sizes $41$ and $42$ the solvers also report UNSAT, on weaker evidence (one encoding, no verified proof), and sizes $43$ to $45$ are undecided. A complementary search finds no abelian Cayley representation of order $24$ to $63$ or $65$ to $72$, no cyclic one of order $24$ to $84$, and leaves one abelian group of order $64$ open.
+
+The normal form rests on a hand proof, and the problem definition is taken from the source paper.
+\end{abstract}
+
+\noindent\textit{Preprint.}
+
+\section{Introduction}
+
+Relation algebras were introduced to study binary relations algebraically. A representation realises an abstract algebra by actual relations on a set, and its size is the number of points.
+
+This note concerns the algebra $32_{65}$ (called $A_2$ in \cite{almetal2022}). Alm, Levet, Moazami, Montero-Vallejo, Pham, Sexton and Xu \cite{almetal2022} show that a representation on $1024$ points exists and that none exists on fewer than $26$ points. We use SAT solving to push the lower bound beyond $26$.
+
+The flexible atom conjecture (Conjecture~1 in \cite{almetal2022}) says that every finite integral relation algebra with a flexible atom has a representation over a finite set. This note does not bear on the conjecture: $32_{65}$ is already known to be finitely representable \cite{amm2008}. The question is the minimum size, which \cite{almetal2022} studies for the family $A_n$ through the function $f(n)$.
+
+This note reports a computation showing that no representation of $32_{65}$ exists on $m$ points for $26 \le m \le 40$, hence at least $41$ points are needed (Claim~\ref{cl:main}). We give the evidence for each size, from two separately implemented encodings and replayed DRAT proofs down to single-solver results, and we state what is and is not established.
+
+The result is not a theorem in the usual sense: it depends on the colouring formulation of \cite{almetal2022} and on a normal-form lemma proved by hand. We claim nothing for $m \ge 43$. The source paper, its method and its frozen configuration are the work of its authors; the contribution here is the extension of the computation and its verification.
+
+\section{Related work}\label{sec:related}
+
+$32_{65}$ was first shown to be finitely representable in \cite{amm2008}, on $416{,}714{,}805{,}914$ points. Later work, summarised in \cite{almetal2022}, reduced this to $3432$ points, and \cite{almetal2022} gave the present $1024$-point representation and the lower bound $26$. \cite{almetal2022} asks whether $f(2) < 1000$ (its Problem 1) and whether $32_{65}$ is representable over $(\mathbb{Z}/2\mathbb{Z})^m$ for $m < 10$ (its Problem 2). For the related algebras $33_{65}$ and $34_{65}$, \cite{comer2023} used a SAT solver to show that neither is representable on fewer than $24$ points, and that $33_{65}$ has no cyclic representation on fewer than $120$ points. \cite{alm2025} gives a cyclic representation of $32_{65}$ over $\mathbb{Z}/751181\mathbb{Z}$ (its Corollary~4). We did not find earlier work that pushes the lower bound for $32_{65}$ beyond $26$; this was checked by a prior-art search of a local paper corpus and of the web, not by an exhaustive survey.
+
+\section{Background and formulation}\label{sec:background}
+
+Following \cite{almetal2022} (Definitions 6 and 7), a representation over a set $U$ is square when its unit is $U \times U$, and $\mathrm{Spec}(32_{65})$ is the set of cardinalities of square representations. With $A_2 = 32_{65}$, $f(2) = \min \mathrm{Spec}(32_{65})$.
+
+The algebra $32_{65}$ has atoms $1'$, $a$, $b$, $c$, all symmetric, with $a$ flexible \cite{almetal2022}; we write $r$ for $a$. Every diversity cycle not involving $r$ is forbidden, and $r$ has exactly the mandatory cycles that make it flexible. A square representation on $m$ points is then a colouring of the edges of the complete graph $K_m$ with three colours (red for $r$, light blue for $b$, dark blue for $c$) such that:
+
+\begin{enumerate}
+\item[(i)] No blue triangle. Every triangle has at least one red edge.
+\item[(ii)] Witnesses. For every edge $uv$ of colour $x$ and every ordered pair $(y,z)$ of colours with a red among $x,y,z$, there is a point $w$ different from $u$ and $v$ whose edge to $u$ has colour $y$ and whose edge to $v$ has colour $z$.
+\end{enumerate}
+
+The red atom therefore needs all nine pairs $(y,z)$, and each blue colour needs the five pairs that contain red. The published $1024$-point representation is the Cayley colouring of $(\mathbb{Z}/2\mathbb{Z})^{10}$ with an $88$-element light-blue set \cite{almetal2022}. Both checkers accept it (Section~\ref{sec:encodings}), which is evidence that the formulation matches \cite{almetal2022}, not a proof that it matches the algebra.
+
+Both checkers were also tested on $25{,}000$ colourings: $20{,}000$ random colourings with $m = 4,\dots,12$ and $5{,}000$ colourings satisfying (i) by construction. Both reject all $25{,}000$, with $0$ disagreements.
+
+Known bounds before this work: $26 \le f(2) \le 1024$ \cite{almetal2022}, Theorem 25.
+
+\begin{claim}\label{cl:main}
+Assume (H1) square representations of $32_{65}$ on $m$ points are exactly the colourings of $K_m$ satisfying (i) and (ii), as in \cite{almetal2022}; (H2) Lemma~\ref{lem:normal}; (H3) the phase 1 and phase 2 encoders correctly express (i), (ii), the $39$ frozen colours and the rowlex ordering; (H4) \cite{almetal2022}, Lemma~12, for $m \le 10$. Then the computations of Section~\ref{sec:results} give $f(2) \ge 41$.
+\end{claim}
+
+\section{The normal form}\label{sec:normal}
+
+A SAT search for a representation does not get far without symmetry breaking (Section~\ref{sec:verification} reports timeouts without the rowlex ordering). The authors' SAT encoding \cite{repo} freezes $49$ edge colours. We freeze the $39$ colours of Lemma~\ref{lem:normal} ($27$ red, $12$ blue) and re-derive them here, because every unsatisfiability result below holds under this normal form.
+
+\begin{lemma}[{\cite{almetal2022}, Lemma~14 and Figure~3}]\label{lem:normal}
+Let $K_m$ be coloured so that (i) and (ii) hold. After relabelling the points, there are distinct points $x_0,\dots,x_9$ with these $39$ edge colours:
+\begin{itemize}
+\item red: $x_0x_1$, $x_0x_6$, $x_1x_7$, $x_0x_8$, $x_1x_9$;
+\item light blue: $x_0x_2$, $x_1x_2$, $x_0x_3$, $x_1x_4$, $x_1x_6$, $x_0x_7$;
+\item dark blue: $x_1x_3$, $x_0x_4$, $x_0x_5$, $x_1x_5$, $x_1x_8$, $x_0x_9$;
+\item red: the six edges among $x_2,\dots,x_5$, and the $16$ edges between $\{x_2,\dots,x_5\}$ and $\{x_6,\dots,x_9\}$.
+\end{itemize}
+\end{lemma}
+
+\cite{almetal2022}, Lemma~14, proves the red $K_4$ and the $16$ red cross edges off any red edge, with the witnesses as in its Figures~2 and~3. The naming of $x_2,\dots,x_9$ by colour pair, the list of the $12$ blue colours and the count of $39$ frozen colours are written out here, with the proof for completeness.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  pt/.style={circle,draw,fill=white,inner sep=1.2pt,minimum size=0pt},
+  rd/.style={red,thick},
+  lb/.style={blue!40,dashed,thick},
+  dc/.style={blue!90!black,dotted,ultra thick}
+]
+\node[pt,label=above:{$x_0$}] (x0) at (0,3) {};
+\node[pt,label=above:{$x_1$}] (x1) at (9.6,3) {};
+\draw[rd] (x0) -- (x1);
+\node[pt,label={[align=center]below:{$x_2$\\$(b,b)$}}] (w2) at (0,0) {};
+\node[pt,label={[align=center]below:{$x_3$\\$(b,c)$}}] (w3) at (1.2,0) {};
+\node[pt,label={[align=center]below:{$x_4$\\$(c,b)$}}] (w4) at (2.4,0) {};
+\node[pt,label={[align=center]below:{$x_5$\\$(c,c)$}}] (w5) at (3.6,0) {};
+\node[pt,label={[align=center]below:{$x_6$\\$(r,b)$}}] (w6) at (4.8,0) {};
+\node[pt,label={[align=center]below:{$x_7$\\$(b,r)$}}] (w7) at (6.0,0) {};
+\node[pt,label={[align=center]below:{$x_8$\\$(r,c)$}}] (w8) at (7.2,0) {};
+\node[pt,label={[align=center]below:{$x_9$\\$(c,r)$}}] (w9) at (8.4,0) {};
+\draw[lb] (x0) -- (w2); \draw[lb] (w2) -- (x1);
+\draw[lb] (x0) -- (w3); \draw[dc] (w3) -- (x1);
+\draw[dc] (x0) -- (w4); \draw[lb] (w4) -- (x1);
+\draw[dc] (x0) -- (w5); \draw[dc] (w5) -- (x1);
+\draw[rd] (x0) -- (w6); \draw[lb] (w6) -- (x1);
+\draw[lb] (x0) -- (w7); \draw[rd] (w7) -- (x1);
+\draw[rd] (x0) -- (w8); \draw[dc] (w8) -- (x1);
+\draw[dc] (x0) -- (w9); \draw[rd] (w9) -- (x1);
+\node[align=left,anchor=north west] at (-0.6,-1.9) {Red $K_4$ on $x_2,\dots,x_5$ (6 red edges, not drawn).\\
+16 red edges between $\{x_2,\dots,x_5\}$ and $\{x_6,\dots,x_9\}$.};
+\end{tikzpicture}
+\caption{Witness structure of the red edge $x_0x_1$ in Lemma~\ref{lem:normal}. Each witness $x_k$ ($k=2,\dots,9$) is labelled with its pair $(y,z)$, where $y$ is its colour to $x_0$ and $z$ its colour to $x_1$. Solid lines are red, dashed lines are light blue ($b$), and dotted lines are dark blue ($c$). The figure is drawn from the lemma and contains no data.}
+\label{fig:lemma}
+\end{figure}
+
+\begin{proof}
+By (i), every triangle has a red edge, so some edge is red; call it $x_0x_1$. Condition (ii) for this edge requires a witness for each of the nine ordered pairs $(y,z)$. The eight pairs other than $(r,r)$ have witnesses $w(y,z)$ with colour$(x_0,w)=y$ and colour$(w,x_1)=z$. Two witnesses for different pairs are different points, because the two edges a point sends to $x_0$ and $x_1$ determine its pair, and no witness is $x_0$ or $x_1$. Name them as in Figure~\ref{fig:lemma}. This fixes $17$ colours.
+
+For the red $K_4$: $x_0$ is joined by blue edges to all of $x_2,x_3,x_4,x_5$. For any two of them, the triangle with $x_0$ has two blue edges, so by (i) the third edge is red. For the cross edges: take $a$ in $\{x_2,\dots,x_5\}$ and $y$ in $\{x_6,\dots,x_9\}$. For $y = x_6$ or $x_8$, the point $x_1$ has a blue edge to both $a$ and $y$; for $y = x_7$ or $x_9$, the point $x_0$ does. In both cases (i) forces $ay$ to be red.
+\end{proof}
+
+The proof needs no choice between the two blue colours: each witness is defined by the colours of its two edges to $x_0$ and $x_1$. The exchange of $b$ and $c$ is also an automorphism of the constraints (it fixes $r$, preserves the $19$ allowed and $8$ forbidden diversity triples, and gives $b$ and $c$ the same needs; checked by the script \texttt{verify\_aut.py}). We use it only as a symmetry break in the group searches of Section~\ref{sec:groups}. The $1024$-point representation, relabelled with its points $0, 1, 702, 255, 254, 502, 126, 127, 190, 191$ as $x_0,\dots,x_9$, satisfies all $39$ frozen colours, so the normal form is not vacuous.
+
+Test A checked the forcing step of Lemma~\ref{lem:normal} by machine: on $10$ points, with one colour per edge, condition (i) on every triangle and the $17$ colours fixed by naming the eight witnesses, each of the $22$ remaining red edges (the six of the red $K_4$ and the $16$ cross edges) is forced (a SAT solver finds ``this edge is not red'' unsatisfiable for each); the $39$ colours together are satisfiable with (i); and the list equals the phase 2 checker's normal form.
+
+One further reduction, \emph{rowlex}, sorts the remaining $m-10$ points lexicographically by the colour row they send to $x_0,\dots,x_9$. A permutation of those points preserves the $39$ frozen colours and both conditions, so no solution is lost. The rowlex ordering is this work's symmetry break; it is not taken from \cite{almetal2022}.
+
+\section{Encodings and solvers}\label{sec:encodings}
+
+Two encodings were separately implemented. The second was a re-implementation from the definition, and each has its own checker.
+
+\begin{itemize}
+\item The phase 1 encoding encodes conditions (i) and (ii) over edge-colour variables, with the $39$ frozen colours of Lemma~\ref{lem:normal} and the rowlex ordering. A variant, the \emph{repo} variant, uses the authors' $49$ frozen colours \cite{repo}. The phase 1 encoding grows from $48{,}792$ variables and $104{,}907$ clauses at $m=23$ to $313{,}101$ variables and $655{,}489$ clauses at $m=42$.
+\item The phase 2 encoding (\texttt{encode2}) was re-implemented from the definition in Section~\ref{sec:background}, without importing phase 1 code. Its checker \texttt{check2} and its group search \texttt{groups2} were written the same way. Phase 1's checker was used only as an external oracle.
+\item The main solvers are CaDiCaL $1.9.5$ and Glucose $4.2.1$\cite{glucose}; MergeSat $3$ and MapleChrono were used as phase 1 cross-checks. All runs use python-sat~\cite{pysat} $1.9.\text{dev}26$, Python $3.13.14$, and one $14$-core Windows machine. Runs were limited by external kill timers, because the solver interrupt call does not work in these builds.
+\item UNSAT runs write DRAT proofs, which are replayed with \texttt{drat-trim}~\cite{drattrim}.
+\item A separate CEGAR encoding looks for abelian Cayley colourings, where the colour of an edge depends only on the difference of its endpoints. It has one variable per $\{x,-x\}$ orbit and colour, condition (i) as base clauses, and witness clauses added lazily. It uses a $b \leftrightarrow c$ symmetry break and CaDiCaL. A model would be accepted only if both checkers pass it; no model was found.
+\end{itemize}
+
+The two implementations share the definition taken from \cite{almetal2022}, the $39$ frozen colours, the rowlex idea, the python-sat library, the machine and the operator. Within phase 2, the encoder imports its witness pairs and frozen colours from the phase 2 checker, so that checker is not independent of that encoder; the $25{,}000$-colouring test compares the two checkers, not the two encoders. During the work, the phase 1 specification stated condition (i) wrongly (forbidding only the monochromatic blue triangles); the phase 1 implementation used the definition of \cite{almetal2022} instead and recorded the discrepancy.
+
+\section{Verification}\label{sec:verification}
+
+Phase 2 re-solved $m=23,\dots,34$ with CaDiCaL and Glucose. All $24$ runs are UNSAT, matching phase 1. Without the rowlex ordering, all $12$ runs for $m=23,\dots,28$ timed out at $1{,}800$ s, so these instances did not finish without it.
+
+Proofs of unsatisfiability were replayed with \texttt{drat-trim} for every size from $11$ to $40$, on at least one encoding (sizes $11$--$22$ by Test B below; the figure starts at $23$). The strongest evidence, level 4, covers $m=35$ to $38$, where both encodings have DRAT-checked proofs. Figure~\ref{fig:evidence} gives the evidence level for each size.
+
+\begin{figure}[htbp]
+\centering
+\definecolor{lvlfour}{gray}{0.2}
+\definecolor{lvlthree}{gray}{0.4}
+\definecolor{lvltwo}{gray}{0.6}
+\definecolor{lvlone}{gray}{0.8}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\small]
+  \foreach \m in {23,...,34} \fill[lvlthree] (\m-23,0) rectangle (\m-22,1);
+  \foreach \m in {35,...,38} \fill[lvlfour] (\m-23,0) rectangle (\m-22,1);
+  \foreach \m in {39,...,40} \fill[lvlthree] (\m-23,0) rectangle (\m-22,1);
+  \fill[lvltwo] (18,0) rectangle (19,1);
+  \fill[lvlone] (19,0) rectangle (20,1);
+  \foreach \m in {43,...,45} \draw[dashed] (\m-23,0) rectangle (\m-22,1);
+  \draw (0,0) rectangle (23,1);
+  \foreach \i in {1,...,22} \draw (\i,0) -- (\i,1);
+  \foreach \m in {23,...,45} \node[below] at (\m-22.5,0) {\scriptsize \m};
+  \fill[lvlfour] (0,-1.6) rectangle (0.5,-2.1);
+  \node[anchor=west] at (0.7,-1.85) {4: two encodings, DRAT proof on both};
+  \fill[lvlthree] (0,-2.4) rectangle (0.5,-2.9);
+  \node[anchor=west] at (0.7,-2.65) {3: two encodings agree, DRAT proof on one};
+  \fill[lvltwo] (0,-3.2) rectangle (0.5,-3.7);
+  \node[anchor=west] at (0.7,-3.45) {2: one encoding, two solvers};
+  \fill[lvlone] (0,-4.0) rectangle (0.5,-4.5);
+  \node[anchor=west] at (0.7,-4.25) {1: one encoding, one solver};
+  \draw[dashed] (0,-4.8) rectangle (0.5,-5.3);
+  \node[anchor=west] at (0.7,-5.05) {0: undecided at the time cap};
+\end{tikzpicture}
+\caption{Evidence level for each size $m=23,\dots,45$. Level 4 covers $m=35$ to $38$; level 3 covers $m=23$ to $34$ and $m=39$ to $40$; level 2 covers $m=41$; level 1 covers $m=42$; level 0 covers $m=43$ to $45$ (dashed, unshaded).}
+\label{fig:evidence}
+\end{figure}
+
+The DRAT check establishes that the solver's refutation is valid for the CNF file it was given. It does not establish that the CNF encodes the right problem. That risk is reduced, not removed, by the second, separately implemented encoding and by the checker agreement test (Section~\ref{sec:background}: $25{,}000$ colourings, no disagreement).
+
+Sanity tests were also run. Dropping condition (ii) for any single one of the nine pairs needed by red edges still gives UNSAT at $m=10$. Since no representation has fewer than $26$ points, that result says little about the relaxation. So the test was widened to dropping all nine red-edge witness requirements. That relaxation is SAT for every $m=8,\dots,20$. The $13$ models are accepted by the phase 2 checker under the relaxation and rejected by the phase 1 checker only for failed red-edge witnesses.
+
+Phase 1 reproduced the published UNSAT results for $m=17,\dots,23$ without the $39$-colour normal form, under a $20$-minute cap. Sizes $m=24$ and $25$ were decided only inside the normal form.
+
+Test B ran the phase 2 encoder with the normal form and rowlex. For $m=11,\dots,22$ the instances are UNSAT with CaDiCaL, every proof DRAT-verified, and with Glucose, each in under $1$ s. Without any normal form or rowlex, $m=11$, $12$ and $13$ are UNSAT with DRAT-verified proofs (2.0 s, 18.0 s and 116.3 s); $m=14$, $15$ and $16$ timed out at $900$ s.
+
+Test C compared the phase 2 encoder's clause families with the phase 2 checker and with a third checker written for the test, under $61$ needs specifications: the full one, none, red-edge needs only, blue-edge needs only, each of the $27$ single families alone, and $30$ random combinations of one to three families. At $m=5$, for every specification, the number of colourings the encoder admits equals the number each checker accepts over all $59{,}049$ colourings (counts from $0$ to $6{,}265$). At $m=6,7,8$, $73{,}200$ random colourings were fixed by assumptions: $5{,}513$ were accepted, with $0$ disagreements between the encoder and the two checkers. The normal-form units, the rowlex clauses and the phase 1 encoder are not covered.
+
+\section{Results}\label{sec:results}
+
+Claim~\ref{cl:main} states the conditional result. Under the normal form of Lemma~\ref{lem:normal}, no colouring satisfying (i) and (ii) exists for any $m$ from $11$ to $40$, and the same holds for $41$ and $42$ on weaker evidence. The published bound already covers $m \le 25$; sizes $11$--$25$ are now also covered by this computation. So the new content is $26 \le m \le 40$, giving $f(2) \ge 41$. Table~\ref{tab:results} gives the outcome at each size.
+
+\begin{table}[htbp]
+\centering
+\caption{Results by size $m$. ``DRAT'' means the UNSAT proof was replayed with \texttt{drat-trim}.}
+\label{tab:results}
+\begin{tabular}{@{}lp{4.3cm}p{4.6cm}l@{}}
+\toprule
+$m$ & Phase 1 encoding & Phase 2 encoding & Evidence \\
+\midrule
+11--22 & --- & UNSAT, CaDiCaL proof DRAT-verified, and Glucose; $m=11$--$13$ also without the normal form (DRAT-verified) & one encoding, DRAT \\
+23--34 & UNSAT, CaDiCaL proof DRAT-verified (39-colour CNF) & UNSAT, CaDiCaL and Glucose & two encodings, one DRAT \\
+35 & UNSAT, DRAT-verified (drat-trim 162.5 s) & UNSAT, DRAT-verified (proof 35.8 MB) & two encodings, two DRAT \\
+36 & DRAT-verified (106.1 s) & DRAT-verified (54.4 MB) & two encodings, two DRAT \\
+37 & DRAT-verified (149.6 s) & DRAT-verified (65.1 MB) & two encodings, two DRAT \\
+38 & DRAT-verified (439.9 s) & DRAT-verified (66.2 MB) & two encodings, two DRAT \\
+39 & UNSAT, Glucose 668.8 s, CaDiCaL 866.3 s & UNSAT, CaDiCaL 815.8 s; DRAT-verified (367.6 s, 136.7 MB) & two encodings, one DRAT \\
+40 & UNSAT, Glucose 614.1 s, CaDiCaL 732.8 s & UNSAT, CaDiCaL 1{,}538.3 s; DRAT-verified (848.7 s, 237.1 MB) & two encodings, one DRAT \\
+41 & UNSAT, Glucose 1{,}373.7 s, CaDiCaL 1{,}967.6 s & timeout (one 6 h CaDiCaL run with proof tracing) & one encoding, two solvers \\
+42 & UNSAT, CaDiCaL 2{,}036.1 s; Glucose timed out (about 1{,}200 s cap) & timeout (one 6 h CaDiCaL run with proof tracing) & one encoding, one solver \\
+43--45 & $m=43$: Glucose and CaDiCaL timed out (about 2{,}400 s cap); $m=44, 45$ not run & CaDiCaL and Glucose timeout (4 h) & open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phase 1 has a DRAT-verified proof on the 39-colour CNF for every $m$ from $23$ to $38$, and also for a ``union'' CNF (the $39$ colours plus the frozen red edges of the authors' encoding \cite{repo}) at $m=17$ and $23$--$28$. The phase 2 proofs for $m=35$--$38$ are recorded in \texttt{phase2/results\_T2b.csv} of the release. Phase 1 caps ranged from $900$ s to $2{,}400$ s per run, and some sizes were rerun with a longer cap. Caps were enforced from outside the solver, and some kills landed late (up to $28{,}510$ s against a $21{,}600$ s cap). One MapleChrono run returned no status because of a wrapper bug and was retried. The largest proof is $237$ MB ($m=40$). Proofs are not distributed; their SHA-256 hashes are.
+
+\section{Group representations}\label{sec:groups}
+
+The known $1024$-point representation is a Cayley colouring of an abelian group, so we searched for smaller ones of that kind. Since $f(2) \ge 41$, groups of order at most $40$ are already excluded. The new group information is therefore for orders $41$ to $63$ and $65$ to $72$, and for cyclic orders up to $84$. Table~\ref{tab:groups} gives the outcome. This is a statement about abelian Cayley colourings, not about all representations.
+
+\begin{table}[htbp]
+\centering
+\caption{Group families searched for representations.}
+\label{tab:groups}
+\begin{tabular}{@{}llp{7cm}@{}}
+\toprule
+Group family & Orders searched & Outcome \\
+\midrule
+Abelian & $24$--$63$, $65$--$72$ & no representation \\
+Abelian & $64$ & 10 of 11 groups excluded; $(\mathbb{Z}/2\mathbb{Z})^6$ timed out (1{,}104 s) \\
+Cyclic $\mathbb{Z}/n\mathbb{Z}$ & $24$--$84$ & no representation \\
+Cyclic $\mathbb{Z}/n\mathbb{Z}$ & $85$--$88$ & timed out \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The open case $(\mathbb{Z}/2\mathbb{Z})^6$ is the obvious next case to run, since the known construction lives in $(\mathbb{Z}/2\mathbb{Z})^{10}$. A cyclic representation over $\mathbb{Z}/751181\mathbb{Z}$ exists \cite{alm2025}, so cyclic groups are not excluded in general.
+
+In terms of \cite{almetal2022}, Problem~2, the search excludes $(\mathbb{Z}/2\mathbb{Z})^m$ for $m \le 5$ (orders $32$ or less are inside the excluded range), leaves $m=6$ open, and did not try $m=7,8,9$; \cite{almetal2022} reports that its own natural construction fails for $m=7$.
+
+\section{Limitations}\label{sec:limitations}
+
+The claim $f(2) \ge 41$ rests on assumptions that no tool here has verified.
+
+\begin{itemize}
+\item Lemma~\ref{lem:normal} is a hand proof. It restates Lemma~14 of \cite{almetal2022} and was re-derived by hand. It matches Figure~3 of \cite{almetal2022}, and the relabelled $1024$-point representation satisfies all $39$ frozen colours. Its forcing step is now machine-checked on $10$ points (Section~\ref{sec:verification}); the rowlex step is not machine-checked.
+\item The definition is taken from \cite{almetal2022}. It was not re-derived from the relation algebra, and both phases share it.
+\item DRAT checks the solver, not the encoder. A bug common to both encodings would survive. The separate re-implementation and the checker agreement test reduce this risk and do not remove it.
+\item Test C rules out an over-strict or over-loose witness and triangle encoding in the phase 2 encoder for $m \le 8$ and many relaxed specifications; it does not cover the normal-form and rowlex clauses or the phase 1 encoder, and the full specification has no models at these sizes.
+\item Sizes $m \le 10$ rest on \cite{almetal2022}, Lemma~12. Sizes $11$--$13$ are also UNSAT without the normal form; $m = 14$, $15$ and $16$ timed out at $900$ s without it, and larger sizes were not tried.
+\item The group results use one solver (CaDiCaL) and no proofs, with caps of $300$ s (phase 1) and $900$ s (phase 2) per case; non-abelian groups were not searched.
+\item Sizes 41 and 42 are weaker. No verified proof exists for them, and they rest on solver output alone.
+\item Sizes 43 to 45 are open. Four-hour runs did not finish.
+\end{itemize}
+
+\section{Reproducibility}\label{sec:repro}
+
+The release package \texttt{ra32\_65-lower-bound} holds the phase 1 and phase 2 code and results, a draft note, and SHA-256 hashes of the proof files. The proofs (up to $237$ MB), the source paper and the authors' notebooks are not included; the proofs can be regenerated with \texttt{phase2/t2.py --certs} and the phase 1 scripts, and the $1024$-point set comes from the authors' repository \cite{repo}. The solver versions are CaDiCaL $1.9.5$ and Glucose $4.2.1$ through python-sat $1.9.\text{dev}26$. The \texttt{drat-trim} version was not recorded. The script \texttt{phase2/extra\_checks.py} reproduces tests A, B and C in about five minutes.
+
+\begin{thebibliography}{9}
+
+\bibitem{almetal2022}
+J. F. Alm, M. Levet, S. Moazami, J. Montero-Vallejo, L. Pham, D. Sexton, X. Xu, ``Improved bounds on the size of the smallest representation of relation algebra $32_{65}$,'' \emph{Algebra Universalis}, 2022; arXiv:1911.00620v3; doi:10.1007/s00012-022-00791-4.
+
+\bibitem{amm2008}
+J. F. Alm, R. D. Maddux, J. Manske, ``Chromatic graphs, Ramsey numbers and the flexible atom conjecture,'' \emph{Electronic Journal of Combinatorics} 15 (2008), R49; doi:10.37236/773.
+
+\bibitem{comer2023}
+J. F. Alm, D. A. Andrews, M. Levet, ``Comer schemes, relation algebras, and the flexible atom conjecture,'' in \emph{Relational and Algebraic Methods in Computer Science (RAMiCS 2023)}, LNCS, Springer, 2023; doi:10.1007/978-3-031-28083-2\_2; arXiv:1905.11914.
+
+\bibitem{alm2025}
+J. F. Alm, ``Monk algebras and representability,'' arXiv:2501.07332, 2025.
+
+\bibitem{repo}
+The authors' code repository, \url{https://github.com/algorithmachine/RA-32-of-65}.
+
+\bibitem{glucose}
+G. Audemard, L. Simon, ``Predicting learnt clauses quality in modern SAT solvers,'' in \emph{IJCAI 2009}.
+
+\bibitem{pysat}
+A. Ignatiev, A. Morgado, J. Marques-Silva, ``PySAT: A Python toolkit for prototyping with SAT oracles,'' in \emph{SAT 2018}, LNCS, Springer, 2018; doi:10.1007/978-3-319-94144-8\_26.
+
+\bibitem{drattrim}
+N. Wetzler, M. J. H. Heule, W. A. Hunt, ``DRAT-trim: Efficient checking and trimming using expressive clausal proofs,'' in \emph{SAT 2014}, LNCS, Springer, 2014; doi:10.1007/978-3-319-09284-3\_31.
+
+\end{thebibliography}
+
+\end{document}

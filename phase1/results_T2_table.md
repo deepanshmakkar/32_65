@@ -1,0 +1,31 @@
+| m | variant | fastest UNSAT | second solver | clauses | vars |
+|---|---|---|---|---|---|
+| 23 | wlog | glucose42 1.3 s | mergesat3 1.3 s | 104907 | 48792 |
+| 23 | union | cadical195 1.3 s | glucose42 1.7 s | 104853 | 48784 |
+| 24 | wlog | glucose42 2.4 s | mergesat3 2.6 s | 119488 | 55710 |
+| 24 | union | glucose42 4.2 s | cadical195 4.8 s | 119494 | 55710 |
+| 25 | wlog | cadical195-proof 1.5 s | glucose42 1.5 s | 135357 | 63252 |
+| 25 | union | glucose42 3.4 s | cadical195 6.6 s | 135423 | 63260 |
+| 26 | wlog | glucose42 3.7 s | mergesat3 4.1 s | 152569 | 71445 |
+| 26 | union | glucose42 6.6 s | mergesat3 9.1 s | 152695 | 71461 |
+| 27 | wlog | glucose42 1.2 s | mergesat3 2.0 s | 171179 | 80316 |
+| 27 | union | glucose42 7.2 s | mergesat3 13.1 s | 171365 | 80340 |
+| 28 | wlog | glucose42 7.0 s | mergesat3 12.7 s | 191242 | 89892 |
+| 28 | union | glucose42 32.5 s | cadical195 59.5 s | 191488 | 89924 |
+| 29 | wlog | glucose42 6.0 s | mergesat3 7.5 s | 212813 | 100200 |
+| 29 | repo | glucose42 30.3 s | cadical195 33.4 s | 213115 | 100240 |
+| 30 | wlog | glucose42 5.1 s | cadical195-proof 15.1 s | 235947 | 111267 |
+| 30 | repo | glucose42 91.4 s | cadical195 162.5 s | 236309 | 111315 |
+| 31 | wlog | glucose42 9.4 s | mergesat3 16.7 s | 260699 | 123120 |
+| 31 | repo | glucose42 211.4 s | cadical195 307.5 s | 261121 | 123176 |
+| 32 | wlog | glucose42 18.3 s | cadical195-proof 24.9 s | 287124 | 135786 |
+| 32 | repo | cadical195 461.6 s | glucose42 660.0 s | 287606 | 135850 |
+| 33 | wlog | glucose42 35.9 s | cadical195-proof 47.4 s | 315277 | 149292 |
+| 34 | wlog | glucose42 36.2 s | cadical195 75.1 s | 345213 | 163665 |
+| 35 | wlog | glucose42 74.4 s | cadical195-proof 75.9 s | 376987 | 178932 |
+| 36 | wlog | cadical195-proof 199.5 s | glucose42 240.0 s | 410654 | 195120 |
+| 37 | wlog | glucose42 60.0 s | cadical195 136.9 s | 446269 | 212256 |
+| 38 | wlog | glucose42 169.8 s | cadical195 342.7 s | 483887 | 230367 |
+| 39 | wlog | glucose42 668.8 s | cadical195 866.3 s | 523563 | 249480 |
+| 40 | wlog | glucose42 614.1 s | cadical195 732.8 s | 565352 | 269622 |
+| 41 | wlog | glucose42 1373.7 s | cadical195 1967.6 s | 609309 | 290820 |

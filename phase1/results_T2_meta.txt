@@ -1,0 +1,6 @@
+python 3.13.14, numpy 2.5.5, python-sat 1.9.dev26
+cadical195         Cadical195   CaDiCaL 1.9.5 SAT solver.
+cadical195-proof   Cadical195   CaDiCaL 1.9.5 SAT solver. (binary DRAT tracing)
+glucose42          Glucose42    Glucose 4.2.1 SAT solver.
+mergesat3          Mergesat3    MergeSat 3 SAT solver.
+maplechrono        MapleChrono  MapleLCMDistChronoBT SAT solver.

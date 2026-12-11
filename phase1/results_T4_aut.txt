@@ -1,0 +1,18 @@
+T4 -- automorphism check: the atom exchange b <-> c
+
+(1a) needs sets are symmetric in the two blue atoms:
+     check.NEEDS = {0: [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)], 1: [(0, 0), (0, 1), (0, 2), (1, 0), (2, 0)], 2: [(0, 0), (0, 1), (0, 2), (1, 0), (2, 0)]}
+     NEEDS[b] == NEEDS[c]: True
+(1b) allowed cycles (triples with a red component): 19, invariant under b<->c: True
+     forbidden (all-blue) cycles: 8, invariant under b<->c: True
+
+(2) the 1024-point representation with B and C exchanged:
+     published: |R|=847 |B|=88 |C|=88
+     check.check_partition(R,B,C)   = True []
+     check.check_partition(R,C,B)   = True []   (28.1 s)
+
+RESULT: b<->c is an automorphism of the constraint set: True
+        so the 12 blue literals of T2's `wlog` frozen normal form are
+        a labelling choice (WLOG given the paper's Lemma 12 witness
+        pattern), not a restriction of the search space.
+total 69.8 s

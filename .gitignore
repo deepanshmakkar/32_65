@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.cnf
+*.drat
+*.proof
+phase1/repo/
+t2work/

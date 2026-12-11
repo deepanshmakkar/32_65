@@ -1,0 +1,14 @@
+building the 1024-point representation ...
+  0.1 s
+  check.check_matrix(1024 points) = True (0 failures, 1.2 s)
+red edge 0-1, witnesses [702, 255, 254, 502, 126, 127, 190, 191]
+  repo   frozen units: 49 checked, 0 violated
+  repo   after sorting free vertices: rowlex=True frozen units=True
+  repo   check.check_matrix on the relabelled matrix = True (0 failures)
+  union  frozen units: 53 checked, 0 violated
+  union  after sorting free vertices: rowlex=True frozen units=True
+  union  check.check_matrix on the relabelled matrix = True (0 failures)
+  wlog   frozen units: 39 checked, 0 violated
+  wlog   after sorting free vertices: rowlex=True frozen units=True
+  wlog   check.check_matrix on the relabelled matrix = True (0 failures)
+done in 5.0 s

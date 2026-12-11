@@ -1,0 +1,279 @@
+== A: Lemma 1 on 10 points
+   check2 normal form equals rebuilt 17+22 literals: True
+   base (17 naming colours + (i)) satisfiable: True
+   claimed red edges forced: 22 of 22
+   all 39 colours together satisfiable with (i): True
+== B: small sizes, full definition (cap 900 s per case)
+   nf     m=11 cadical195 UNSAT        0.5 s  drat: VERIFIED
+   nf     m=11 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=12 cadical195 UNSAT        0.4 s  drat: VERIFIED
+   nf     m=12 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=13 cadical195 UNSAT        0.4 s  drat: VERIFIED
+   nf     m=13 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=14 cadical195 UNSAT        0.4 s  drat: VERIFIED
+   nf     m=14 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=15 cadical195 UNSAT        0.4 s  drat: VERIFIED
+   nf     m=15 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=16 cadical195 UNSAT        0.4 s  drat: VERIFIED
+   nf     m=16 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=17 cadical195 UNSAT        0.5 s  drat: VERIFIED
+   nf     m=17 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=18 cadical195 UNSAT        0.4 s  drat: VERIFIED
+   nf     m=18 glucose42  UNSAT        0.5 s  drat: -
+   nf     m=19 cadical195 UNSAT        0.5 s  drat: VERIFIED
+   nf     m=19 glucose42  UNSAT        0.5 s  drat: -
+   nf     m=20 cadical195 UNSAT        0.6 s  drat: VERIFIED
+   nf     m=20 glucose42  UNSAT        0.4 s  drat: -
+   nf     m=21 cadical195 UNSAT        0.6 s  drat: VERIFIED
+   nf     m=21 glucose42  UNSAT        0.5 s  drat: -
+   nf     m=22 cadical195 UNSAT        0.7 s  drat: VERIFIED
+   nf     m=22 glucose42  UNSAT        0.5 s  drat: -
+   plain  m=11 cadical195 UNSAT        2.0 s  drat: VERIFIED
+   plain  m=12 cadical195 UNSAT       18.0 s  drat: VERIFIED
+   plain  m=13 cadical195 UNSAT      116.3 s  drat: VERIFIED
+== C: encode2 vs two checkers (seed 20261211)
+   C1 m=5 full      encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 none      encode2= 6265 check2= 6265 third= 6265  ok
+   C1 m=5 red-only  encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 blue-only encode2=    1 check2=    1 third=    1  ok
+   C1 m=5 r:rr      encode2= 1001 check2= 1001 third= 1001  ok
+   C1 m=5 r:rb      encode2=   78 check2=   78 third=   78  ok
+   C1 m=5 r:rc      encode2=   78 check2=   78 third=   78  ok
+   C1 m=5 r:br      encode2=   78 check2=   78 third=   78  ok
+   C1 m=5 r:bb      encode2=  147 check2=  147 third=  147  ok
+   C1 m=5 r:bc      encode2=   50 check2=   50 third=   50  ok
+   C1 m=5 r:cr      encode2=   78 check2=   78 third=   78  ok
+   C1 m=5 r:cb      encode2=   50 check2=   50 third=   50  ok
+   C1 m=5 r:cc      encode2=  147 check2=  147 third=  147  ok
+   C1 m=5 b:rr      encode2= 3640 check2= 3640 third= 3640  ok
+   C1 m=5 b:rb      encode2= 1381 check2= 1381 third= 1381  ok
+   C1 m=5 b:rc      encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 b:br      encode2= 1381 check2= 1381 third= 1381  ok
+   C1 m=5 b:bb      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 b:bc      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 b:cr      encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 b:cb      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 b:cc      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 c:rr      encode2= 3640 check2= 3640 third= 3640  ok
+   C1 m=5 c:rb      encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 c:rc      encode2= 1381 check2= 1381 third= 1381  ok
+   C1 m=5 c:br      encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 c:bb      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 c:bc      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 c:cr      encode2= 1381 check2= 1381 third= 1381  ok
+   C1 m=5 c:cb      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 c:cc      encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand0     encode2=   12 check2=   12 third=   12  ok
+   C1 m=5 rand1     encode2=  253 check2=  253 third=  253  ok
+   C1 m=5 rand2     encode2=  124 check2=  124 third=  124  ok
+   C1 m=5 rand3     encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand4     encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand5     encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 rand6     encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand7     encode2=   23 check2=   23 third=   23  ok
+   C1 m=5 rand8     encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand9     encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand10    encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand11    encode2=  253 check2=  253 third=  253  ok
+   C1 m=5 rand12    encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 rand13    encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand14    encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand15    encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand16    encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand17    encode2=    1 check2=    1 third=    1  ok
+   C1 m=5 rand18    encode2=  576 check2=  576 third=  576  ok
+   C1 m=5 rand19    encode2= 1381 check2= 1381 third= 1381  ok
+   C1 m=5 rand20    encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand21    encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand22    encode2=  388 check2=  388 third=  388  ok
+   C1 m=5 rand23    encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand24    encode2= 2558 check2= 2558 third= 2558  ok
+   C1 m=5 rand25    encode2=    0 check2=    0 third=    0  ok
+   C1 m=5 rand26    encode2= 3640 check2= 3640 third= 3640  ok
+   C1 m=5 rand27    encode2=    9 check2=    9 third=    9  ok
+   C1 m=5 rand28    encode2= 3640 check2= 3640 third= 3640  ok
+   C1 m=5 rand29    encode2=    1 check2=    1 third=    1  ok
+   C2 m=6 full      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 none      400 colourings, 205 accepted, 0 disagreements
+   C2 m=6 red-only  400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 blue-only 400 colourings, 9 accepted, 0 disagreements
+   C2 m=6 r:rr      400 colourings, 178 accepted, 0 disagreements
+   C2 m=6 r:rb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 r:rc      400 colourings, 1 accepted, 0 disagreements
+   C2 m=6 r:br      400 colourings, 2 accepted, 0 disagreements
+   C2 m=6 r:bb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 r:bc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 r:cr      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 r:cb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 r:cc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 b:rr      400 colourings, 207 accepted, 0 disagreements
+   C2 m=6 b:rb      400 colourings, 55 accepted, 0 disagreements
+   C2 m=6 b:rc      400 colourings, 70 accepted, 0 disagreements
+   C2 m=6 b:br      400 colourings, 68 accepted, 0 disagreements
+   C2 m=6 b:bb      400 colourings, 34 accepted, 0 disagreements
+   C2 m=6 b:bc      400 colourings, 38 accepted, 0 disagreements
+   C2 m=6 b:cr      400 colourings, 72 accepted, 0 disagreements
+   C2 m=6 b:cb      400 colourings, 37 accepted, 0 disagreements
+   C2 m=6 b:cc      400 colourings, 34 accepted, 0 disagreements
+   C2 m=6 c:rr      400 colourings, 193 accepted, 0 disagreements
+   C2 m=6 c:rb      400 colourings, 68 accepted, 0 disagreements
+   C2 m=6 c:rc      400 colourings, 46 accepted, 0 disagreements
+   C2 m=6 c:br      400 colourings, 89 accepted, 0 disagreements
+   C2 m=6 c:bb      400 colourings, 38 accepted, 0 disagreements
+   C2 m=6 c:bc      400 colourings, 31 accepted, 0 disagreements
+   C2 m=6 c:cr      400 colourings, 62 accepted, 0 disagreements
+   C2 m=6 c:cb      400 colourings, 36 accepted, 0 disagreements
+   C2 m=6 c:cc      400 colourings, 35 accepted, 0 disagreements
+   C2 m=6 rand0     400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand1     400 colourings, 27 accepted, 0 disagreements
+   C2 m=6 rand2     400 colourings, 5 accepted, 0 disagreements
+   C2 m=6 rand3     400 colourings, 30 accepted, 0 disagreements
+   C2 m=6 rand4     400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand5     400 colourings, 81 accepted, 0 disagreements
+   C2 m=6 rand6     400 colourings, 33 accepted, 0 disagreements
+   C2 m=6 rand7     400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand8     400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand9     400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand10    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand11    400 colourings, 35 accepted, 0 disagreements
+   C2 m=6 rand12    400 colourings, 76 accepted, 0 disagreements
+   C2 m=6 rand13    400 colourings, 27 accepted, 0 disagreements
+   C2 m=6 rand14    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand15    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand16    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand17    400 colourings, 3 accepted, 0 disagreements
+   C2 m=6 rand18    400 colourings, 34 accepted, 0 disagreements
+   C2 m=6 rand19    400 colourings, 54 accepted, 0 disagreements
+   C2 m=6 rand20    400 colourings, 25 accepted, 0 disagreements
+   C2 m=6 rand21    400 colourings, 37 accepted, 0 disagreements
+   C2 m=6 rand22    400 colourings, 38 accepted, 0 disagreements
+   C2 m=6 rand23    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand24    400 colourings, 77 accepted, 0 disagreements
+   C2 m=6 rand25    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand26    400 colourings, 185 accepted, 0 disagreements
+   C2 m=6 rand27    400 colourings, 0 accepted, 0 disagreements
+   C2 m=6 rand28    400 colourings, 201 accepted, 0 disagreements
+   C2 m=6 rand29    400 colourings, 7 accepted, 0 disagreements
+   C2 m=7 full      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 none      400 colourings, 157 accepted, 0 disagreements
+   C2 m=7 red-only  400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 blue-only 400 colourings, 1 accepted, 0 disagreements
+   C2 m=7 r:rr      400 colourings, 153 accepted, 0 disagreements
+   C2 m=7 r:rb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 r:rc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 r:br      400 colourings, 1 accepted, 0 disagreements
+   C2 m=7 r:bb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 r:bc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 r:cr      400 colourings, 1 accepted, 0 disagreements
+   C2 m=7 r:cb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 r:cc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 b:rr      400 colourings, 155 accepted, 0 disagreements
+   C2 m=7 b:rb      400 colourings, 29 accepted, 0 disagreements
+   C2 m=7 b:rc      400 colourings, 59 accepted, 0 disagreements
+   C2 m=7 b:br      400 colourings, 36 accepted, 0 disagreements
+   C2 m=7 b:bb      400 colourings, 26 accepted, 0 disagreements
+   C2 m=7 b:bc      400 colourings, 17 accepted, 0 disagreements
+   C2 m=7 b:cr      400 colourings, 58 accepted, 0 disagreements
+   C2 m=7 b:cb      400 colourings, 18 accepted, 0 disagreements
+   C2 m=7 b:cc      400 colourings, 20 accepted, 0 disagreements
+   C2 m=7 c:rr      400 colourings, 135 accepted, 0 disagreements
+   C2 m=7 c:rb      400 colourings, 48 accepted, 0 disagreements
+   C2 m=7 c:rc      400 colourings, 32 accepted, 0 disagreements
+   C2 m=7 c:br      400 colourings, 44 accepted, 0 disagreements
+   C2 m=7 c:bb      400 colourings, 17 accepted, 0 disagreements
+   C2 m=7 c:bc      400 colourings, 15 accepted, 0 disagreements
+   C2 m=7 c:cr      400 colourings, 28 accepted, 0 disagreements
+   C2 m=7 c:cb      400 colourings, 20 accepted, 0 disagreements
+   C2 m=7 c:cc      400 colourings, 23 accepted, 0 disagreements
+   C2 m=7 rand0     400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand1     400 colourings, 20 accepted, 0 disagreements
+   C2 m=7 rand2     400 colourings, 2 accepted, 0 disagreements
+   C2 m=7 rand3     400 colourings, 13 accepted, 0 disagreements
+   C2 m=7 rand4     400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand5     400 colourings, 44 accepted, 0 disagreements
+   C2 m=7 rand6     400 colourings, 15 accepted, 0 disagreements
+   C2 m=7 rand7     400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand8     400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand9     400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand10    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand11    400 colourings, 18 accepted, 0 disagreements
+   C2 m=7 rand12    400 colourings, 53 accepted, 0 disagreements
+   C2 m=7 rand13    400 colourings, 11 accepted, 0 disagreements
+   C2 m=7 rand14    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand15    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand16    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand17    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand18    400 colourings, 16 accepted, 0 disagreements
+   C2 m=7 rand19    400 colourings, 35 accepted, 0 disagreements
+   C2 m=7 rand20    400 colourings, 16 accepted, 0 disagreements
+   C2 m=7 rand21    400 colourings, 19 accepted, 0 disagreements
+   C2 m=7 rand22    400 colourings, 19 accepted, 0 disagreements
+   C2 m=7 rand23    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand24    400 colourings, 61 accepted, 0 disagreements
+   C2 m=7 rand25    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand26    400 colourings, 157 accepted, 0 disagreements
+   C2 m=7 rand27    400 colourings, 0 accepted, 0 disagreements
+   C2 m=7 rand28    400 colourings, 175 accepted, 0 disagreements
+   C2 m=7 rand29    400 colourings, 1 accepted, 0 disagreements
+   C2 m=8 full      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 none      400 colourings, 121 accepted, 0 disagreements
+   C2 m=8 red-only  400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 blue-only 400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:rr      400 colourings, 116 accepted, 0 disagreements
+   C2 m=8 r:rb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:rc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:br      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:bb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:bc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:cr      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:cb      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 r:cc      400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 b:rr      400 colourings, 116 accepted, 0 disagreements
+   C2 m=8 b:rb      400 colourings, 16 accepted, 0 disagreements
+   C2 m=8 b:rc      400 colourings, 39 accepted, 0 disagreements
+   C2 m=8 b:br      400 colourings, 20 accepted, 0 disagreements
+   C2 m=8 b:bb      400 colourings, 8 accepted, 0 disagreements
+   C2 m=8 b:bc      400 colourings, 5 accepted, 0 disagreements
+   C2 m=8 b:cr      400 colourings, 24 accepted, 0 disagreements
+   C2 m=8 b:cb      400 colourings, 10 accepted, 0 disagreements
+   C2 m=8 b:cc      400 colourings, 7 accepted, 0 disagreements
+   C2 m=8 c:rr      400 colourings, 117 accepted, 0 disagreements
+   C2 m=8 c:rb      400 colourings, 36 accepted, 0 disagreements
+   C2 m=8 c:rc      400 colourings, 15 accepted, 0 disagreements
+   C2 m=8 c:br      400 colourings, 25 accepted, 0 disagreements
+   C2 m=8 c:bb      400 colourings, 4 accepted, 0 disagreements
+   C2 m=8 c:bc      400 colourings, 9 accepted, 0 disagreements
+   C2 m=8 c:cr      400 colourings, 17 accepted, 0 disagreements
+   C2 m=8 c:cb      400 colourings, 8 accepted, 0 disagreements
+   C2 m=8 c:cc      400 colourings, 10 accepted, 0 disagreements
+   C2 m=8 rand0     400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand1     400 colourings, 7 accepted, 0 disagreements
+   C2 m=8 rand2     400 colourings, 1 accepted, 0 disagreements
+   C2 m=8 rand3     400 colourings, 13 accepted, 0 disagreements
+   C2 m=8 rand4     400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand5     400 colourings, 37 accepted, 0 disagreements
+   C2 m=8 rand6     400 colourings, 12 accepted, 0 disagreements
+   C2 m=8 rand7     400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand8     400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand9     400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand10    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand11    400 colourings, 6 accepted, 0 disagreements
+   C2 m=8 rand12    400 colourings, 28 accepted, 0 disagreements
+   C2 m=8 rand13    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand14    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand15    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand16    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand17    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand18    400 colourings, 7 accepted, 0 disagreements
+   C2 m=8 rand19    400 colourings, 10 accepted, 0 disagreements
+   C2 m=8 rand20    400 colourings, 8 accepted, 0 disagreements
+   C2 m=8 rand21    400 colourings, 9 accepted, 0 disagreements
+   C2 m=8 rand22    400 colourings, 9 accepted, 0 disagreements
+   C2 m=8 rand23    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand24    400 colourings, 31 accepted, 0 disagreements
+   C2 m=8 rand25    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand26    400 colourings, 138 accepted, 0 disagreements
+   C2 m=8 rand27    400 colourings, 0 accepted, 0 disagreements
+   C2 m=8 rand28    400 colourings, 121 accepted, 0 disagreements
+   C2 m=8 rand29    400 colourings, 2 accepted, 0 disagreements
+== SUMMARY: A PASS, B PASS, C PASS  (302 s)
