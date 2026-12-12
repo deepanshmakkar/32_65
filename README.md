@@ -1,7 +1,9 @@
 # Computer-assisted lower bound for the smallest representation of relation algebra 32_65
 
 **Author:** Deepansh Makkar
+
 **Status:** Preprint (not peer reviewed, not submitted to a journal)
+
 **Paper:** [docs/manuscript.pdf](https://github.com/deepanshmakkar/32_65/blob/main/docs/manuscript.pdf) (LaTeX source: [docs/manuscript.tex](docs/manuscript.tex))
 
 ## Result
