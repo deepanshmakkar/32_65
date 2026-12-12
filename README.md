@@ -1,9 +1,18 @@
 # Computer-assisted lower bound for the smallest representation of relation algebra 32_65
 
-**Result (finite computation, not a published theorem):** no square representation of the relation algebra 32_65 exists on m points for 26 <= m <= 40, so 41 <= f(2) <= 1024. The previously published bounds are 26 <= f(2) <= 1024 (Alm, Levet, Moazami, Montero-Vallejo, Pham, Sexton, Xu, arXiv:1911.00620v3, Algebra Universalis 2022).
-The upper bound 1024 is the published (Z/2Z)^10 construction, rebuilt and re-checked here; it is not new.
+**Author:** Deepansh Makkar
+**Status:** Preprint (not peer reviewed, not submitted to a journal)
+**Paper:** [docs/manuscript.pdf](https://github.com/deepanshmakkar/32_65/blob/main/docs/manuscript.pdf) (LaTeX source: [docs/manuscript.tex](docs/manuscript.tex))
 
-Status: not submitted anywhere.
+## Result
+
+No square representation of the relation algebra 32_65 exists on m points for 26 <= m <= 40, so
+
+    41 <= f(2) <= 1024.
+
+The previously published bounds are 26 <= f(2) <= 1024 (Alm, Levet, Moazami, Montero-Vallejo, Pham, Sexton, Xu, *Algebra Universalis* 2022, arXiv:1911.00620). The upper bound 1024 is their (Z/2Z)^10 construction, rebuilt and re-checked here; it is not new.
+
+This is a finite computation, not a published theorem. It holds under the assumptions listed below.
 
 ## What is claimed, and the evidence behind each size
 
@@ -38,3 +47,20 @@ The source paper's repository (`github.com/algorithmachine/RA-32-of-65`, by the 
 ## Requirements
 
 Python 3.13, numpy, python-sat 1.9.dev26 (CaDiCaL 1.9.5, Glucose 4.2.1), drat-trim (version not recorded). Scripts run from their own folder with `python <script>`. The runs were done on one 14-core Windows machine; some solves took hours.
+
+## Quick start
+
+```
+pip install numpy python-sat==1.9.dev26
+cd phase2
+python extra_checks.py        # tests A, B, C; about five minutes
+python t2.py --help           # main runs; some sizes take hours
+```
+
+DRAT checking needs a `drat-trim` binary at `tools-drat-trim/drat-trim` (`drat-trim.exe` on Windows), in the repository root. Build it from https://github.com/marijnheule/drat-trim. Without it, `extra_checks.py` reports "drat-trim not found" for the proof steps; `t2.py` expects the `.exe` name.
+
+## Citing
+
+If you use this work, cite the preprint:
+
+> Deepansh Makkar. *A computer-assisted lower bound for the smallest representation of relation algebra 32_65.* Preprint, 2026. https://github.com/deepanshmakkar/32_65
