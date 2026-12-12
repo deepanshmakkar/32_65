@@ -61,8 +61,6 @@ python t2.py --help           # main runs; some sizes take hours
 
 DRAT checking needs a `drat-trim` binary at `tools-drat-trim/drat-trim` (`drat-trim.exe` on Windows), in the repository root. Build it from https://github.com/marijnheule/drat-trim. Without it, `extra_checks.py` reports "drat-trim not found" for the proof steps; `t2.py` expects the `.exe` name.
 
-## Citing
+## Citation:
 
-If you use this work, cite the preprint:
-
-> Deepansh Makkar. A computer-assisted lower bound for the smallest representation of relation algebra 32_65. Preprint, 2026. https://doi.org/10.5281/zenodo.25122565
+Deepansh Makkar. A computer-assisted lower bound for the smallest representation of relation algebra 32_65. Preprint, 2026. https://doi.org/10.5281/zenodo.25122565
