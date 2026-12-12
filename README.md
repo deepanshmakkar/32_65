@@ -65,4 +65,4 @@ DRAT checking needs a `drat-trim` binary at `tools-drat-trim/drat-trim` (`drat-t
 
 If you use this work, cite the preprint:
 
-> Deepansh Makkar. *A computer-assisted lower bound for the smallest representation of relation algebra 32_65.* Preprint, 2026. https://github.com/deepanshmakkar/32_65
+> Deepansh Makkar. A computer-assisted lower bound for the smallest representation of relation algebra 32_65. Preprint, 2026. https://doi.org/10.5281/zenodo.25122565
